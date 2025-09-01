@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubric-exam"
+version = "0.1.0"
+description = "Rubric-first controllable generation of ML exams with executable verification"
+authors = [{ name = "followtheart" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "sympy>=1.12",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+rubric-exam = "rubric_exam.cli:main"

@@ -1,0 +1,22 @@
+name: Verify examples
+on:
+  push:
+    paths:
+      - "src/**"
+      - "examples/**"
+      - "pyproject.toml"
+      - ".github/workflows/verify.yml"
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - run: python -m rubric_exam generate --spec examples/exam_spec.yaml --out out/exam.yaml --seed 42
+      - run: python -m rubric_exam verify --exam out/exam.yaml --solutions examples/solutions.yaml --report out/report.json
+      - run: cat out/report.json
